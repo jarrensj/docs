@@ -46,6 +46,14 @@ await sock.sendMessage(
 )
 ```
 
+<Note>
+Envie vídeos em MP4 com vídeo H.264 e áudio AAC e, se passar um `mimetype`, use `'video/mp4'`. Os próprios apps do WhatsApp enviam MP4. Um vídeo `.mov` enviado com `mimetype: 'video/quicktime'` pode ser aceito pelos servidores do WhatsApp e mesmo assim nunca aparecer no celular do destinatário. Converta outros formatos com `ffmpeg` antes de enviar:
+
+```bash
+ffmpeg -i input.mov -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart output.mp4
+```
+</Note>
+
 ### GIF
 
 O WhatsApp não suporta `.gif`. Envie como `.mp4` com `gifPlayback: true`.
